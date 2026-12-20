@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Future Student Housing – Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="brand-logo">UH</div>
+        <div class="brand-text">
+          <span>University Student Housing</span>
+          <span>Student Dashboard</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <button class="btn btn-primary" type="button">
+          Demo student
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="dashboard-grid">
+        <!-- Left: Student info -->
+        <section class="card">
+          <h2 class="section-title">Student profile</h2>
+          <p class="section-subtitle">
+            Sample data for one student. In a real system, this would come from the university database.
+          </p>
+
+          <div style="margin-top: 4px; font-size: 13px;">
+            <p><strong>Name:</strong> Sara Al-Qahtani</p>
+            <p><strong>Student ID:</strong> 441234567</p>
+            <p><strong>College:</strong> Software Engineering</p>
+            <p><strong>Status:</strong> On-campus resident</p>
+          </div>
+
+          <div class="card" style="margin-top: 14px; padding: 12px 14px;">
+            <h3 style="font-size: 14px; margin-bottom: 6px;">Current room</h3>
+            <p style="font-size: 13px;">
+              <strong>Room:</strong> A-204 (Ladies building) <br />
+              <strong>Capacity:</strong> 2 students <br />
+              <strong>Roommate:</strong> Assigned (Demo user) <br />
+              <strong>Check-in date:</strong> 12 Sep 2025
+            </p>
+          </div>
+        </section>
+
+        <!-- Right: Maintenance & notifications -->
+        <section>
+          <div class="card" style="margin-bottom: 14px;">
+            <h2 class="section-title">Maintenance requests</h2>
+
+            <div class="list">
+              <div class="list-item">
+                <span>Desk lamp not working</span>
+                <span class="badge badge-success">Resolved</span>
+              </div>
+              <div class="list-item">
+                <span>AC making noise</span>
+                <span class="badge badge-warn">In progress</span>
+              </div>
+            </div>
+
+            <form
+              style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;"
+              onsubmit="submitMaintenance(event)"
+            >
+              <label style="font-size: 12px;">Submit new maintenance request</label>
+              <input
+                id="maintenanceText"
+                type="text"
+                class="input"
+                placeholder="Example: Window does not close properly"
+                required
+              />
+              <button class="btn btn-primary" type="submit">
+                Submit request
+              </button>
+              <small style="font-size: 11px; color: #6b7280;">
+                In this demo, the request will not be saved to a real database. It's only for presentation.
+              </small>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Today’s notices</h2>
+            <ul class="list" style="list-style: none; padding-left: 0;">
+              <li class="list-item">
+                <span>Check-in window closes at 10:00 PM</span>
+                <span class="badge">Reminder</span>
+              </li>
+              <li class="list-item">
+                <span>Fire drill scheduled for next Thursday</span>
+                <span class="badge">Announcement</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        Demo dashboard – you can expand this with more student data later.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

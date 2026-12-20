@@ -1,0 +1,95 @@
+<?php include "db.php"; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Future Student Housing – Rooms</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+  
+</head>
+<body>
+  <div class="app-shell">
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="brand-logo">UH</div>
+        <div class="brand-text">
+          <span>University Student Housing</span>
+          <span>Rooms & Booking</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html" class="active">Rooms</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button class="btn btn-primary" type="button">
+          Sign in
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="rooms-layout">
+        <aside class="card filter-card">
+          <h2 class="section-title">Filter rooms</h2>
+          <p class="section-subtitle">
+            Choose your building, floor, and capacity.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+              <label for="building">Building</label>
+              <select id="building" class="select" onchange="filterRooms()">
+                <option value="all">Any building</option>
+                <option value="A">Building A</option>
+                <option value="B">Building B</option>
+                <option value="C">Building C</option>
+              </select>
+            </div>
+
+            
+            <div>
+              <label for="capacity">Capacity</label>
+              <select id="capacity" class="select" onchange="filterRooms()">
+                <option value="all">Any capacity</option>
+                <option value="2">2 students</option>
+                <option value="3">3 students</option>
+                <option value="4">4 students</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="search">Search by room name</label>
+              <input
+                id="search"
+                type="text"
+                class="input"
+                placeholder="e.g. A-203"
+                oninput="filterRooms()"
+              />
+            </div>
+
+            <button class="btn btn-ghost" type="button" onclick="resetFilters()">
+              Reset filters
+            </button>
+          </div>
+        </aside>
+        <br>
+        <section>
+          <h2 class="section-title">Available rooms</h2>
+          <p class="section-subtitle">
+            This is a demo dataset for the student housing project. You can customize the rooms later.
+          </p>
+
+          <div id="roomsGrid" class="rooms-grid">
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        Rooms data shown for demonstration purposes only.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
